@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monique Dahito · Financial Advisor</title>
-<meta name="claude:search" content="A personal landing page for a life insurance financial advisor in the Philippines. Visitors get a free quote, book a call on a calendar of open days and times, pick a monthly plan for adults or kids by payment term, leave their name, email and mobile number, and choose GCash, Maya or bank bills payment. Elegant pink, maroon and white design with serif headings, like a boutique advisory brochure.">
+<meta name="claude:search" content="A personal landing page for a life insurance financial advisor in the Philippines. Visitors pick a monthly plan for adults or kids by payment term, request a free quote with their name, occupation, birthday, email, contact number and address, and book a call on an embedded scheduling calendar. Elegant pink, maroon and white design with serif headings, like a boutique advisory brochure.">
 <meta name="description" content="Monique Dahito, Financial Advisor. Life insurance plans for adults and kids, for OFWs, professionals, families and students across the Philippines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,21 +144,8 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
 .navcta{background:#fff;color:var(--maroon)!important;min-height:40px;padding:0 18px;font-size:14px}
 /* booking */
 .book .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.cal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.calh b{font:600 20px "Playfair Display",serif}
-.calh button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
-.calh button:disabled{opacity:.3;cursor:default}
-.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.dow span{font-size:12px;color:var(--soft);padding:4px 0}
-.days button{aspect-ratio:1;min-height:40px;border:0;border-radius:12px;background:var(--pink2);color:var(--ink);font:600 15px "Open Sans",sans-serif;cursor:pointer}
-.days button:disabled{background:transparent;color:var(--soft);opacity:.45;cursor:default;font-weight:400}
-.days button[aria-pressed=true]{background:var(--red);color:#fff}
-.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.slots button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
-.slots button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
-.picked{margin:14px 0 0;font-size:15px;color:var(--soft)}
-.booked{background:var(--pink2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cal{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;height:700px}
+.cal iframe{display:block;width:100%;height:100%;border:0}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px}
 .sticky .btn{flex:1;box-shadow:0 10px 30px #2b111855}
 @media(max-width:860px){.now .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.reasons{grid-template-columns:minmax(0,1fr)}}
@@ -172,12 +159,9 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
 </head>
 <body>
 
-<!-- Netlify Forms needs this static copy of the form to detect it -->
-<form name="lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="bot-field"><input name="ref"><input name="name"><input name="email"><input name="mobile"><input name="city"><input name="occupation"><input name="child_age"><input name="plan_group"><input name="term"><input name="monthly"><input name="payment"><input name="bank"><input name="best_time">
-</form>
-<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="bot-field"><input name="ref"><input name="name"><input name="email"><input name="mobile"><input name="topic"><input name="date"><input name="time"><input name="channel">
+<!-- Backup capture on Netlify until SCRIPT_URL is set -->
+<form name="quote" data-netlify="true" netlify-honeypot="website" hidden>
+  <input name="website"><input name="type"><input name="ref"><input name="full_name"><input name="occupation"><input name="birthday"><input name="email"><input name="mobile"><input name="address"><input name="plan"><input name="term"><input name="monthly"><input name="notes">
 </form>
 
 <nav><div class="wrap">
@@ -262,7 +246,7 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
   <h2>How it works</h2>
   <div class="steps">
     <div><h3>Pick a plan</h3><p>Choose your monthly budget and payment term above.</p></div>
-    <div><h3>Leave your details</h3><p>Name, email and mobile number so I can prepare your proposal.</p></div>
+    <div><h3>Leave your details</h3><p>Full name, occupation, birthday, email, contact number and address so I can prepare your quote.</p></div>
     <div><h3>Review together</h3><p>I'll call or message you within one business day with your official proposal.</p></div>
     <div><h3>Pay securely</h3><p>Pay Pru Life UK directly as a biller through GCash, Maya or your bank.</p></div>
   </div>
@@ -270,31 +254,12 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
 </div></section>
 
 <section class="band book" id="book"><div class="wrap">
-  <div class="cal">
-    <div class="calh"><button type="button" id="prev" aria-label="Previous month">‹</button><b id="mon"></b><button type="button" id="next" aria-label="Next month">›</button></div>
-    <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-    <div class="days" id="days"></div>
-    <div class="slots" id="slots"></div>
-    <p class="picked" id="picked"></p>
-  </div>
   <div>
-    <h2>Book a free 20-minute call</h2>
-    <p class="lead">Talk to me directly about the right plan for you or your child. No pressure, no obligation, just clear answers.</p>
-    <form id="bk" class="f" novalidate>
-      <label>Full name<input id="bName" required autocomplete="name" placeholder="Juan dela Cruz"></label>
-      <div class="row2">
-        <label>Mobile number<input id="bMob" type="tel" required autocomplete="tel" placeholder="0917 123 4567"></label>
-        <label>Email<input id="bEmail" type="email" required autocomplete="email" placeholder="you@email.com"></label>
-      </div>
-      <div class="row2">
-        <label>Call me via<select id="bCh"><option>Phone call</option><option>Viber</option><option>WhatsApp</option><option>Messenger</option><option>Zoom / Google Meet</option></select></label>
-        <label>Topic<select id="bTopic"><option>Adult plan</option><option>Kids plan</option><option>OFW / seafarer plan</option><option>Business owner plan</option><option>Not sure yet</option></select></label>
-      </div>
-      <p class="err" id="bErr"></p>
-      <button class="btn pri" type="submit" id="bBtn">Book my free call</button>
-    </form>
-    <div class="booked hide" id="bDone"></div>
+    <h2>Book a free 30-minute call</h2>
+    <p class="lead">Talk to me directly about the right plan for you or your child. No pressure, no obligation, just clear answers. Pick any open time on my calendar and you'll get a confirmation by email.</p>
+    <div class="cta"><a class="btn pri" href="https://calendly.com/plukmonique-dahito/30min" target="_blank" rel="noopener">Open my calendar in a new tab</a></div>
   </div>
+  <div class="cal"><iframe title="Book a call with Monique Dahito" src="https://calendly.com/plukmonique-dahito/30min?hide_gdpr_banner=1&amp;primary_color=8b1e2f" loading="lazy"></iframe></div>
 </div></section>
 
 <footer class="band" id="contact"><div class="wrap">
@@ -314,56 +279,42 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="dh"><div><h3 id="dTitle">Your free quote</h3><p id="dSub"></p></div><button class="x" id="close" aria-label="Close">×</button></div>
   <div class="db">
-    <div class="prog"><i id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+    <div class="prog"><i id="p1"></i><i id="p2"></i></div>
 
     <form id="s1" class="f" novalidate>
       <div class="sum" id="sum1"></div>
-      <label>Full name<input id="name" required autocomplete="name" placeholder="Juan dela Cruz"></label>
+      <label>Full name<input id="name" required autocomplete="name" placeholder="Juan Santos dela Cruz"></label>
+      <div class="row2">
+        <label>Occupation<select id="occ"></select></label>
+        <label><span id="bdayLbl">Birthday</span><input id="bday" type="date" required></label>
+      </div>
       <div class="row2">
         <label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@email.com"></label>
-        <label>Mobile number<input id="mobile" type="tel" required autocomplete="tel" placeholder="0917 123 4567"></label>
+        <label>Contact number<input id="mobile" type="tel" required autocomplete="tel" placeholder="0917 123 4567"></label>
       </div>
-      <div class="row2">
-        <label>City or province<input id="city" autocomplete="address-level2" placeholder="Quezon City"></label>
-        <label>You are a<select id="occ"></select></label>
-      </div>
-      <div class="row2">
-        <label id="ageWrap" class="hide">Child's age<select id="age"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-        <label>Best time to reach you<select id="time"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekends</option></select></label>
-      </div>
-      <label class="ck"><input type="checkbox" id="consent"> I agree to be contacted about this plan and to the use of my details for preparing my proposal, under the Data Privacy Act of 2012.</label>
+      <label>Address<input id="address" required autocomplete="street-address" placeholder="House no., street, barangay, city, province"></label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <label class="ck"><input type="checkbox" id="consent"> I agree to be contacted about this quote and to the use of my details for preparing my proposal, under the Data Privacy Act of 2012.</label>
       <p class="err" id="err1"></p>
-      <div class="acts"><button class="btn pri" type="submit">Continue: lock in my quote</button></div>
+      <div class="acts"><button class="btn pri" type="submit" id="submit">Send my quote request</button></div>
     </form>
 
-    <form id="s2" class="f hide" novalidate>
-      <div class="sum" id="sum2"></div>
-      <div class="methods" role="radiogroup" aria-label="Payment method">
-        <label class="m"><input type="radio" name="pm" value="GCash"><span class="logo" style="background:#0a5ee6">G</span><span><b>GCash</b><small>Bills › Insurance › Pru Life UK</small></span></label>
-        <label class="m"><input type="radio" name="pm" value="Maya"><span class="logo" style="background:#0b8a5b">M</span><span><b>Maya</b><small>Bills › Insurance › Pru Life UK</small></span></label>
-        <label class="m"><input type="radio" name="pm" value="Bank"><span class="logo" style="background:var(--maroon)">₱</span><span><b>Philippine bank</b><small>Online or over-the-counter bills payment</small></span></label>
-      </div>
-      <label id="bankWrap" class="hide">Your bank<select id="bank"></select></label>
-      <p class="err" id="err2"></p>
-      <div class="acts"><button class="btn ghost" type="button" id="back">Back</button><button class="btn pri" type="submit" id="submit">Confirm my plan</button></div>
-    </form>
-
-    <div id="s3" class="hide">
+    <div id="s2" class="hide">
       <div class="ok">✓ Quote request received</div>
-      <p style="margin:0">Your reference number</p>
-      <div class="ref" id="ref"></div>
-      <div class="sum" id="sum3" style="margin-top:12px"></div>
-      <p style="margin:0 0 4px"><b>What happens next</b></p>
-      <ol class="ins" id="ins"></ol>
-      <div class="acts"><a class="btn pri" id="payLink" href="#" target="_blank" rel="noopener">Open GCash</a><button class="btn ghost" type="button" id="copy">Copy my details</button></div>
-      <p class="note" id="sendNote">I'll only ever ask you to pay Pru Life UK as the biller, using the policy or application number I send you. Never send premiums to a personal account.</p>
+      <p style="margin:0">Thank you, <b id="tyName"></b>! Your professional advisor will send your official quote as soon as possible and will contact you shortly.</p>
+      <div class="sum" id="sum2" style="margin-top:14px"></div>
+      <p style="margin:0 0 4px" id="tyLine">We've sent a confirmation to <b id="tyEmail"></b> with:</p>
+      <ol class="ins"><li>A link to book a call, if you'd like to talk first.</li><li>The application form, if you're ready to proceed without a meeting.</li></ol>
+      <div class="acts"><a class="btn pri" href="https://calendly.com/plukmonique-dahito/30min" target="_blank" rel="noopener">Book a call now</a><button class="btn ghost" type="button" id="done">Close</button></div>
+      <p class="note">Can't find the email? Check your Spam or Promotions folder. Premiums are always paid to Pru Life UK as the biller, through GCash, Maya or your bank, never to a personal account.</p>
     </div>
   </div>
 </dialog>
-
 <script>
 {
 // ===== Edit these to personalise the page =====
+// Web app URL from Google Apps Script (Deploy > Manage deployments). Quote requests go there.
+const SCRIPT_URL = "";
 const ADVISOR = {
   mobile: "",      // e.g. "0917 123 4567" — shown in the footer if filled
   email: "",       // e.g. "monique@example.com"
@@ -384,8 +335,6 @@ const TIERS = ["Starter","Essential","Classic","Plus","Premier","Elite","Signatu
 const KTIERS = ["Little start","Growing","Bright future","Scholar"];
 const AUD = ["Professionals","Doctors","Lawyers","Businessmen","Seafarers","OFWs","Housewives","Pinoy workers","Students","Kids","VIP clients"];
 const OCC = ["Professional","Doctor","Lawyer","Business owner","Seafarer","OFW","Housewife / homemaker","Employee","Self-employed","Student","Other"];
-const BANKS = [["BDO","https://www.bdo.com.ph"],["BPI","https://www.bpi.com.ph"],["Metrobank","https://www.metrobank.com.ph"],["UnionBank","https://www.unionbankph.com"],["Security Bank","https://www.securitybank.com"],["Landbank","https://www.landbank.com"],["RCBC","https://www.rcbc.com"],["Chinabank","https://www.chinabank.ph"],["PNB","https://www.pnb.com.ph"],["Other bank",""]];
-const PAY = {GCash:"https://www.gcash.com",Maya:"https://www.maya.ph"};
 
 const $ = id => document.getElementById(id);
 const peso = n => "₱" + n.toLocaleString("en-PH");
@@ -394,7 +343,6 @@ let group = "adult", term = "long", sel = null, ref = "";
 
 $("chips").innerHTML = AUD.map(a=>`<span>${a}</span>`).join("");
 $("occ").innerHTML = OCC.map(o=>`<option>${o}</option>`).join("");
-$("bank").innerHTML = BANKS.map(b=>`<option>${b[0]}</option>`).join("");
 
 const bits = [];
 if (ADVISOR.mobile) bits.push("Mobile / Viber: " + esc(ADVISOR.mobile));
@@ -425,138 +373,59 @@ function planText(){
   return {who: sel.group==="adult"?"Adult plan":"Kids plan (1 to 8 years old)", term:t, amt:peso(sel.price)};
 }
 function step(n){
-  ["s1","s2","s3"].forEach((s,i)=>$(s).classList.toggle("hide",i!==n-1));
-  ["p1","p2","p3"].forEach((p,i)=>$(p).classList.toggle("on",i<n));
+  ["s1","s2"].forEach((s,i)=>$(s).classList.toggle("hide",i!==n-1));
+  ["p1","p2"].forEach((p,i)=>$(p).classList.toggle("on",i<n));
 }
 function openCheckout(price){
   sel = {group,term,price};
   const p = planText();
-  $("dTitle").textContent = p.amt + " a month";
-  $("dSub").textContent = p.who + " · " + p.term;
-  const s = `<b>${p.amt}</b> / month · ${esc(p.who)} · ${esc(p.term)}`;
-  $("sum1").innerHTML = s; $("sum2").innerHTML = s;
-  $("ageWrap").classList.toggle("hide", group!=="kid");
-  $("err1").textContent = ""; $("err2").textContent = "";
-  try{const d=JSON.parse(localStorage.getItem("md-lead")||"{}");for(const k of ["name","email","mobile","city"]) if(d[k]&&!$(k).value) $(k).value=d[k];}catch(e){}
+  $("dTitle").textContent = "Get your free quote";
+  $("dSub").textContent = p.amt + " a month · " + p.who + " · " + p.term;
+  $("sum1").innerHTML = `<b>${p.amt}</b> / month · ${esc(p.who)} · ${esc(p.term)}`;
+  $("bdayLbl").textContent = group==="kid" ? "Child's birthday" : "Birthday";
+  $("err1").textContent = "";
+  try{const d=JSON.parse(localStorage.getItem("md-lead")||"{}");for(const k of ["name","email","mobile","address"]) if(d[k]&&!$(k).value) $(k).value=d[k];}catch(e){}
   step(1);
   if ($("dlg").showModal) $("dlg").showModal(); else $("dlg").setAttribute("open","");
 }
 $("close").onclick = ()=>$("dlg").close();
-
-$("s1").onsubmit = e=>{
-  e.preventDefault();
-  const name=$("name").value.trim(), email=$("email").value.trim(), mob=$("mobile").value.replace(/[\s()-]/g,"");
-  let m="";
-  if(name.length<3) m="Please enter your full name.";
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) m="Please enter a valid email address.";
-  else if(!/^(\+?\d{10,15}|09\d{9})$/.test(mob)) m="Please enter a valid mobile number, e.g. 0917 123 4567 or +63 917 123 4567.";
-  else if(sel.group==="kid" && !$("age").value) m="Please select your child's age.";
-  else if(!$("consent").checked) m="Please tick the consent box so I can contact you.";
-  $("err1").textContent = m;
-  if(m) return;
-  try{localStorage.setItem("md-lead",JSON.stringify({name,email,mobile:$("mobile").value.trim(),city:$("city").value.trim()}))}catch(e){}
-  step(2);
-};
-$("back").onclick = ()=>step(1);
-$("s2").onchange = ()=>{const v=($("s2").querySelector("input[name=pm]:checked")||{}).value;$("bankWrap").classList.toggle("hide",v!=="Bank")};
+$("done").onclick = ()=>$("dlg").close();
 
 function makeRef(){
   const d=new Date(), p=n=>String(n).padStart(2,"0");
   return "MD-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
 }
-let lead = {};
-$("s2").onsubmit = async e=>{
+
+$("s1").onsubmit = async e=>{
   e.preventDefault();
-  const pm = ($("s2").querySelector("input[name=pm]:checked")||{}).value;
-  if(!pm){$("err2").textContent="Please choose how you'd like to pay.";return}
-  $("err2").textContent="";
-  ref = makeRef();
+  const name=$("name").value.trim(), email=$("email").value.trim(), mob=$("mobile").value.replace(/[\s()-]/g,""), address=$("address").value.trim(), bday=$("bday").value;
+  let m="";
+  if(name.split(/\s+/).length<2) m="Please enter your full name (first and last name).";
+  else if(!bday) m="Please enter the birthday.";
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) m="Please enter a valid email address.";
+  else if(!/^(\+?\d{10,15}|09\d{9})$/.test(mob)) m="Please enter a valid contact number, e.g. 0917 123 4567 or +63 917 123 4567.";
+  else if(address.length<8) m="Please enter your complete address.";
+  else if(!$("consent").checked) m="Please tick the consent box so I can contact you.";
+  $("err1").textContent = m;
+  if(m) return;
+  try{localStorage.setItem("md-lead",JSON.stringify({name,email,mobile:$("mobile").value.trim(),address}))}catch(e){}
   const p = planText();
-  lead = {"form-name":"lead",ref,name:$("name").value.trim(),email:$("email").value.trim(),mobile:$("mobile").value.trim(),
-    city:$("city").value.trim(),occupation:$("occ").value,child_age:sel.group==="kid"?$("age").value:"",
-    plan_group:p.who,term:p.term,monthly:p.amt,payment:pm,bank:pm==="Bank"?$("bank").value:"",best_time:$("time").value};
+  const data = {type:"Quote request", ref:makeRef(), full_name:name, occupation:$("occ").value, birthday:bday, email, mobile:$("mobile").value.trim(), address,
+    plan:p.who, term:p.term, monthly:p.amt, notes:"", website:$("website").value};
   $("submit").disabled = true; $("submit").textContent = "Sending…";
   let sent = false;
   try{
-    const r = await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(lead).toString()});
-    sent = r.ok;
+    if (SCRIPT_URL) { await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}); sent = true; }
+    else { const r = await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"quote",...data}).toString()}); sent = r.ok; }
   }catch(err){}
-  $("submit").disabled = false; $("submit").textContent = "Confirm my plan";
-  showDone(pm, sent);
+  $("submit").disabled = false; $("submit").textContent = "Send my quote request";
+  if(!sent){ $("err1").textContent = "We couldn't send your request. Please check your internet connection and try again, or book a call below."; return; }
+  $("tyName").textContent = name.split(/\s+/)[0];
+  $("tyEmail").textContent = email;
+  if(!SCRIPT_URL) $("tyLine").firstChild.textContent = "I'll email you at ";
+  $("sum2").innerHTML = `<b>${esc(p.amt)}</b> / month · ${esc(p.who)} · ${esc(p.term)}<br>Reference ${esc(data.ref)}`;
+  step(2);
 };
-
-function showDone(pm, sent){
-  $("ref").textContent = ref;
-  $("sum3").innerHTML = `<b>${esc(lead.monthly)}</b> / month · ${esc(lead.plan_group)} · ${esc(lead.term)}<br>${esc(lead.name)} · ${esc(lead.mobile)} · ${esc(lead.email)}`;
-  const via = pm==="Bank" ? lead.bank : pm;
-  const how = pm==="Bank"
-    ? `In your ${esc(lead.bank)} app or branch, choose Bills payment and select <b>Pru Life UK</b> as the biller.`
-    : `In the ${esc(pm)} app, go to <b>Bills › Insurance › Pru Life UK</b>.`;
-  $("ins").innerHTML = [
-    "I'll contact you within one business day to go over your proposal.",
-    "Once you approve it, I'll send your official Pru Life UK application or policy number.",
-    how + " Enter that number and the amount on your proposal.",
-    "Keep your payment receipt and send me a copy for tracking."
-  ].map(x=>`<li>${x}</li>`).join("");
-  const url = pm==="Bank" ? (BANKS.find(b=>b[0]===lead.bank)||[])[1] : PAY[pm];
-  const a = $("payLink");
-  if(url){a.href=url;a.textContent="Open "+via;a.classList.remove("hide")} else a.classList.add("hide");
-  $("sendNote").textContent = sent
-    ? "Your details were sent to me. I'll only ever ask you to pay Pru Life UK as the biller, never a personal account."
-    : "Couldn't send automatically. Please tap Copy my details and send them to me by text or email. I'll only ever ask you to pay Pru Life UK as the biller.";
-  step(3);
-}
-$("copy").onclick = async ()=>{
-  const t = `Plan request ${ref}\n${lead.plan_group} · ${lead.term} · ${lead.monthly}/month\nName: ${lead.name}\nMobile: ${lead.mobile}\nEmail: ${lead.email}\nCity: ${lead.city}\nOccupation: ${lead.occupation}${lead.child_age?`\nChild's age: ${lead.child_age}`:""}\nPayment: ${lead.payment}${lead.bank?" ("+lead.bank+")":""}\nBest time: ${lead.best_time}`;
-  try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy not allowed"}
-  setTimeout(()=>$("copy").textContent="Copy my details",2000);
-};
-
-// ===== Booking calendar (Philippine time; Sundays closed) =====
-const SLOTS = {weekday:["9:00 AM","10:30 AM","1:00 PM","2:30 PM","4:00 PM","6:30 PM","8:00 PM"], sat:["9:00 AM","10:30 AM","1:00 PM","2:30 PM"]};
-const today = new Date(); today.setHours(0,0,0,0);
-const last = new Date(today); last.setDate(last.getDate()+45);
-let view = new Date(today.getFullYear(), today.getMonth(), 1), bDay = null, bTime = "";
-const fmt = d => d.toLocaleDateString("en-PH",{weekday:"long",month:"long",day:"numeric"});
-function cal(){
-  $("mon").textContent = view.toLocaleDateString("en-PH",{month:"long",year:"numeric"});
-  $("prev").disabled = view <= new Date(today.getFullYear(),today.getMonth(),1);
-  $("next").disabled = new Date(view.getFullYear(),view.getMonth()+1,1) > last;
-  const first = view.getDay(), n = new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
-  let h = "<span></span>".repeat(first);
-  for(let i=1;i<=n;i++){
-    const d = new Date(view.getFullYear(),view.getMonth(),i);
-    const off = d<=today || d>last || d.getDay()===0;
-    const on = !!bDay && d.getTime()===bDay.getTime();
-    h += `<button type="button" data-d="${i}" ${off?"disabled":""} aria-pressed="${on}" aria-label="${fmt(d)}">${i}</button>`;
-  }
-  $("days").innerHTML = h;
-  $("slots").innerHTML = bDay ? (bDay.getDay()===6?SLOTS.sat:SLOTS.weekday).map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===bTime}">${t}</button>`).join("") : "";
-  $("picked").textContent = bDay ? (bTime ? "Your call: " + fmt(bDay) + " at " + bTime + " (PH time)" : "Choose a time on " + fmt(bDay) + ".") : "Pick a day to see open times (Philippine time). Closed on Sundays.";
-}
-$("prev").onclick = ()=>{view = new Date(view.getFullYear(),view.getMonth()-1,1);cal()};
-$("next").onclick = ()=>{view = new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
-$("days").onclick = e=>{const b=e.target.closest("button[data-d]");if(b&&!b.disabled){bDay=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);bTime="";cal()}};
-$("slots").onclick = e=>{const b=e.target.closest("button[data-t]");if(b){bTime=b.dataset.t;cal()}};
-$("bk").onsubmit = async e=>{
-  e.preventDefault();
-  const name=$("bName").value.trim(), email=$("bEmail").value.trim(), mob=$("bMob").value.replace(/[\s()-]/g,"");
-  let m="";
-  if(!bDay||!bTime) m="Please pick a day and time on the calendar.";
-  else if(name.length<3) m="Please enter your full name.";
-  else if(!/^(\+?\d{10,15}|09\d{9})$/.test(mob)) m="Please enter a valid mobile number.";
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) m="Please enter a valid email address.";
-  $("bErr").textContent = m; if(m) return;
-  const bref = makeRef().replace("MD-","CALL-");
-  const data = {"form-name":"booking",ref:bref,name,email,mobile:$("bMob").value.trim(),topic:$("bTopic").value,date:fmt(bDay),time:bTime+" PH time",channel:$("bCh").value};
-  $("bBtn").disabled=true;$("bBtn").textContent="Booking…";
-  let sent=false;
-  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});sent=r.ok}catch(err){}
-  $("bBtn").disabled=false;$("bBtn").textContent="Book my free call";
-  $("bk").classList.add("hide"); $("bDone").classList.remove("hide");
-  $("bDone").innerHTML = `<div class="ok">✓ Call requested</div><p style="margin:4px 0"><b>${esc(data.date)}, ${esc(data.time)}</b><br>${esc(data.channel)} · ${esc(data.topic)}<br>Reference ${esc(bref)}</p><p class="note">${sent?"I'll text you to confirm the slot. If it's taken, I'll offer the nearest open time.":"Couldn't send automatically. Please text me your name, this date and time, and reference "+esc(bref)+"."}</p>`;
-};
-cal();
 
 render();
 }
