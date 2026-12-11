@@ -398,16 +398,22 @@ function makeRef(){
 
 $("s1").onsubmit = async e=>{
   e.preventDefault();
-  const name=$("name").value.trim(), email=$("email").value.trim(), mob=$("mobile").value.replace(/[\s()-]/g,""), address=$("address").value.trim(), bday=$("bday").value;
-  let m="";
-  if(name.split(/\s+/).length<2) m="Please enter your full name (first and last name).";
-  else if(!bday) m="Please enter the birthday.";
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) m="Please enter a valid email address.";
-  else if(!/^(\+?\d{10,15}|09\d{9})$/.test(mob)) m="Please enter a valid contact number, e.g. 0917 123 4567 or +63 917 123 4567.";
-  else if(address.length<8) m="Please enter your complete address.";
-  else if(!$("consent").checked) m="Please tick the consent box so I can contact you.";
-  $("err1").textContent = m;
-  if(m) return;
+  const name=$("name").value.trim(), email=$("email").value.trim(), mob=$("mobile").value.replace(/[^\d+]/g,""), address=$("address").value.trim(), bday=$("bday").value;
+  ["name","bday","email","mobile","address"].forEach(id=>$(id).style.borderColor="");
+  $("consent").parentNode.style.color="";
+  let m="", bad="";
+  if(name.length<2){m="Please enter your full name.";bad="name"}
+  else if(!bday){m="Please enter the birthday (tap the box to pick a date).";bad="bday"}
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m="Please check your email address.";bad="email"}
+  else if(!/^\+?\d{7,15}$/.test(mob)){m="Please check your contact number, e.g. 0917 123 4567.";bad="mobile"}
+  else if(address.length<4){m="Please enter your address.";bad="address"}
+  else if(!$("consent").checked){m="Please tick the consent box so I can contact you.";bad="consent"}
+  $("err1").textContent = m ? "⚠ " + m : "";
+  if(m){
+    if(bad==="consent") $("consent").parentNode.style.color="#c2410c"; else $(bad).style.borderColor="#c2410c";
+    $(bad).focus(); $(bad).scrollIntoView({block:"center",behavior:"smooth"});
+    return;
+  }
   try{localStorage.setItem("md-lead",JSON.stringify({name,email,mobile:$("mobile").value.trim(),address}))}catch(e){}
   const p = planText();
   const data = {type:"Quote request", ref:makeRef(), full_name:name, occupation:$("occ").value, birthday:bday, email, mobile:$("mobile").value.trim(), address,
