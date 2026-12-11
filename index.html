@@ -29,6 +29,7 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .lead{font-size:17px;color:var(--soft);max-width:60ch}
+[hidden]{display:none!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 16px "Open Sans",sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 .btn.pri{background:var(--red);color:#fff}.btn.pri:hover{background:var(--maroon)}
@@ -146,6 +147,24 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
 .book .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
 .cal{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;height:700px}
 .cal iframe{display:block;width:100%;height:100%;border:0}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.social .btn{min-height:44px;padding:0 18px;font-size:15px}
+.fb{background:#1877f2;color:#fff}.fb:hover{background:#0f5fc9}.wa{background:#25d366;color:#0b2e17}.wa:hover{background:#1fb457}
+.apply{background:var(--pink2)}.apply .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media (max-width:760px){.apply .wrap{grid-template-columns:1fr}}
+.benefits{background:var(--pink2)}.bgrp{font-size:20px;color:var(--maroon);margin:28px 0 12px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bgrid div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lav);border-radius:14px;padding:14px 16px}
+.bgrid b{display:block;color:var(--red);margin-bottom:4px}.bgrid span{font-size:14px;color:var(--soft)}
+.benefits .cta{margin-top:26px}
+dialog.wide{width:min(760px,calc(100vw - 24px))}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px}
+@media (max-width:560px){.tbl table{font-size:12.5px}.tbl th,.tbl td{padding:8px 6px!important}.tbl tr.hl td{font-size:14px!important}dialog.wide .db{padding:16px 12px 20px}}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child{text-align:left;white-space:normal;font-weight:600}
+.tbl thead th{background:var(--pink);color:var(--maroon);text-align:right}
+.tbl tr.hl td{color:var(--red);font-weight:700;font-size:16px}
+.tbl tr.sec th{background:var(--pink2);color:var(--lavd);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px}
 .sticky .btn{flex:1;box-shadow:0 10px 30px #2b111855}
 @media(max-width:860px){.now .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.reasons{grid-template-columns:minmax(0,1fr)}}
@@ -166,7 +185,7 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
 
 <nav><div class="wrap">
   <a class="brand" href="#top">Monique Dahito<small>Financial Advisor · Pru Life UK</small></a>
-  <ul><li><a href="#serve">Who I serve</a></li><li><a href="#plans">Plans</a></li><li><a href="#how">How it works</a></li><li><a href="#contact">Contact</a></li><li><a class="btn navcta" href="#book">Book a call</a></li></ul>
+  <ul><li><a href="#serve">Who I serve</a></li><li><a href="#plans">Plans</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#how">How it works</a></li><li><a href="#apply">Apply</a></li><li><a href="#contact">Contact</a></li><li><a class="btn navcta" href="#book">Book a call</a></li></ul>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
@@ -242,6 +261,32 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
   <p class="fine">Amounts shown are monthly premium budgets. Your exact coverage (sum assured), benefits and final premium depend on age, health and the plan we select together, and are confirmed in your official Pru Life UK proposal before you pay.</p>
 </div></section>
 
+<section class="band benefits" id="benefits"><div class="wrap">
+  <h2>What every plan includes</h2>
+  <p class="lead">Whichever budget and payment term you choose, your quote comes with these protections and living benefits. The coverage amounts depend on your age, budget and term.</p>
+  <h3 class="bgrp">Protection for your family</h3>
+  <div class="bgrid">
+    <div><b>Death benefit</b><span>A lump sum for your loved ones if the unexpected happens.</span></div>
+    <div><b>Permanent disability</b><span>A payout if an illness or injury leaves you permanently disabled.</span></div>
+    <div><b>Accidental death and disablement</b><span>Extra coverage on top of the death benefit for accidents.</span></div>
+    <div><b>Critical illness</b><span>Cash for treatment if you are diagnosed with a covered critical illness.</span></div>
+    <div><b>Early and late stage cancer</b><span>Support from the first diagnosis, not only at the late stage.</span></div>
+    <div><b>Waiver of premium due to disability</b><span>If you can no longer work because of disability, you stop paying premiums and stay insured for life.</span></div>
+  </div>
+  <h3 class="bgrp">Hospital support</h3>
+  <div class="bgrid">
+    <div><b>Daily hospital income</b><span>Cash for every day you are confined in the hospital.</span></div>
+    <div><b>Post-hospitalization</b><span>Help with your recovery costs after you leave the hospital.</span></div>
+  </div>
+  <h3 class="bgrp">Savings that grow with you</h3>
+  <div class="bgrid">
+    <div><b>Education fund</b><span>A fund your child can use for college at age 21.</span></div>
+    <div><b>Withdrawable investment fund</b><span>Withdraw from your fund value after 5, 10 or 15 years when you need it.</span></div>
+    <div><b>Retirement fund</b><span>A cash fund value that keeps growing until age 65 and beyond.</span></div>
+  </div>
+  <div class="cta"><button class="btn pri" type="button" id="openSample">See a sample quote with amounts</button><a class="btn ghost" style="color:var(--red)" href="#plans">Get my own quote</a></div>
+</div></section>
+
 <section class="band how" id="how"><div class="wrap">
   <h2>How it works</h2>
   <div class="steps">
@@ -262,11 +307,27 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
   <div class="cal"><iframe title="Book a call with Monique Dahito" src="https://calendly.com/plukmonique-dahito/30min?hide_gdpr_banner=1&amp;primary_color=8b1e2f" loading="lazy"></iframe></div>
 </div></section>
 
+<section class="band apply" id="apply"><div class="wrap">
+  <div>
+    <h2>Ready to apply?</h2>
+    <p class="lead">If you already know the plan you want, you can apply now without a meeting. Fill out the application form and I will guide you through the rest personally.</p>
+  </div>
+  <div class="social" style="margin-top:0">
+    <a class="btn pri" href="#apply" data-appform target="_blank" rel="noopener">Fill out the application form</a>
+    <a class="btn ghost" style="color:var(--red)" href="https://docs.google.com/document/d/1UdMCDYcQO-UQyqqdDh_PiXrHKOveVtvj0ticrRA0bK0/view" target="_blank" rel="noopener">See what you need to apply</a>
+  </div>
+</div></section>
+
 <footer class="band" id="contact"><div class="wrap">
   <div>
     <h3>Monique Dahito</h3>
     <p>Financial Advisor · Pru Life UK, Philippines</p>
-    <p id="contactLine">Ready when you are. Choose a plan above and I'll reach out personally.</p>
+    <p id="contactLine">Ready when you are. Message me anytime and I'll reach out personally.</p>
+    <div class="social">
+      <a class="btn wa" href="https://wa.me/639459642889" target="_blank" rel="noopener">WhatsApp +63 945 964 2889</a>
+      <a class="btn fb" href="https://web.facebook.com/prulifeukmoniquedahito/" target="_blank" rel="noopener">Follow me on Facebook</a>
+      <a class="btn ghost" href="mailto:plukmonique.dahito@gmail.com">plukmonique.dahito@gmail.com</a>
+    </div>
   </div>
   <div>
     <p>This is the personal page of an independent licensed financial advisor and is not the official Pru Life UK website. Premiums are always paid to Pru Life UK, never to a personal account.</p>
@@ -305,9 +366,36 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
       <div class="sum" id="sum2" style="margin-top:14px"></div>
       <p style="margin:0 0 4px" id="tyLine">We've sent a confirmation to <b id="tyEmail"></b> with:</p>
       <ol class="ins"><li>A link to book a call, if you'd like to talk first.</li><li>The application form, if you're ready to proceed without a meeting.</li></ol>
-      <div class="acts"><a class="btn pri" href="https://calendly.com/plukmonique-dahito/30min" target="_blank" rel="noopener">Book a call now</a><button class="btn ghost" type="button" id="done">Close</button></div>
+      <div class="acts"><a class="btn pri" href="https://calendly.com/plukmonique-dahito/30min" target="_blank" rel="noopener">Book a call now</a><a class="btn ghost" href="#apply" data-appform target="_blank" rel="noopener">Apply now</a><a class="btn wa" href="https://wa.me/639459642889" target="_blank" rel="noopener">WhatsApp me</a><button class="btn ghost" type="button" id="done">Close</button></div>
       <p class="note">Can't find the email? Check your Spam or Promotions folder. Premiums are always paid to Pru Life UK as the biller, through GCash, Maya or your bank, never to a personal account.</p>
     </div>
+  </div>
+</dialog>
+<dialog id="sq" class="wide" aria-labelledby="sqTitle">
+  <div class="dh"><div><h3 id="sqTitle">Sample quote</h3><p>PruLink Exact 10 (Lower Premium), for a 31 to 32-year-old applicant</p></div><button class="x" id="sqClose" aria-label="Close">×</button></div>
+  <div class="db">
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>5 years<br>to pay</th><th>10 years<br>to pay</th><th>15 years<br>to pay</th></tr></thead>
+      <tbody>
+        <tr class="hl"><th>Monthly premium</th><td>₱7,421.09</td><td>₱4,930</td><td>₱4,220</td></tr>
+        <tr><th>Age</th><td>32</td><td>31</td><td>31</td></tr>
+        <tr class="sec"><th colspan="4">Protection</th></tr>
+        <tr><th>Death benefit</th><td>₱1,000,000</td><td>₱1,500,000</td><td>₱1,500,000</td></tr>
+        <tr><th>Permanent disability</th><td>₱500,000</td><td>₱510,000</td><td>₱500,000</td></tr>
+        <tr><th>Accidental death and disablement</th><td>₱500,000</td><td>₱510,000</td><td>₱500,000</td></tr>
+        <tr><th>Critical illness</th><td>₱200,000</td><td>₱300,000</td><td>₱300,000</td></tr>
+        <tr><th>Waiver of premium due to disability</th><td>Included</td><td>Included</td><td>Included</td></tr>
+        <tr><th>Hospital income</th><td>₱1,000 / day</td><td>₱1,000 / day</td><td>₱1,000 / day</td></tr>
+        <tr class="sec"><th colspan="4">Withdrawable / investment</th></tr>
+        <tr><th>After 5 years</th><td>₱367,000</td><td>₱198,000</td><td>₱135,000</td></tr>
+        <tr><th>After 10 years</th><td>₱557,000</td><td>₱647,000</td><td>₱468,000</td></tr>
+        <tr><th>After 15 years</th><td>₱846,000</td><td>₱942,000</td><td>₱1,000,000</td></tr>
+        <tr class="sec"><th colspan="4">Retirement fund</th></tr>
+        <tr><th>Cash fund value at age 65</th><td>₱317K to ₱3.8M</td><td>₱300K to ₱2.4M</td><td>₱400K to ₱2.5M</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">This is a sample only, to show how a plan can look. Your own quote depends on your age, health, budget and payment term. Fund values of investment-linked plans are projections, not guaranteed, and depend on how the funds perform.</p>
+    <div class="acts"><button class="btn pri" type="button" id="sqQuote">Get my own quote</button><a class="btn ghost" href="https://calendly.com/plukmonique-dahito/30min" target="_blank" rel="noopener">Book a call</a></div>
   </div>
 </dialog>
 <script>
@@ -315,6 +403,8 @@ ol.ins{padding-left:20px;margin:10px 0}ol.ins li{margin:6px 0}
 // ===== Edit these to personalise the page =====
 // Web app URL from Google Apps Script (Deploy > Manage deployments). Quote requests go there.
 const SCRIPT_URL = "";
+// Link to the Google application form. Buttons for it stay hidden while this is empty.
+const APP_FORM_URL = "";
 const ADVISOR = {
   mobile: "",      // e.g. "0917 123 4567" — shown in the footer if filled
   email: "",       // e.g. "monique@example.com"
@@ -341,6 +431,7 @@ const peso = n => "₱" + n.toLocaleString("en-PH");
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let group = "adult", term = "long", sel = null, ref = "";
 
+document.querySelectorAll("[data-appform]").forEach(a=>{ if (APP_FORM_URL) a.href = APP_FORM_URL; else a.hidden = true; });
 $("chips").innerHTML = AUD.map(a=>`<span>${a}</span>`).join("");
 $("occ").innerHTML = OCC.map(o=>`<option>${o}</option>`).join("");
 
@@ -390,6 +481,9 @@ function openCheckout(price){
 }
 $("close").onclick = ()=>$("dlg").close();
 $("done").onclick = ()=>$("dlg").close();
+$("openSample").onclick = ()=>{ if ($("sq").showModal) $("sq").showModal(); else $("sq").setAttribute("open",""); };
+$("sqClose").onclick = ()=>$("sq").close();
+$("sqQuote").onclick = ()=>{ $("sq").close(); location.hash = "plans"; };
 
 function makeRef(){
   const d=new Date(), p=n=>String(n).padStart(2,"0");
